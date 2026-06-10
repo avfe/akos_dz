@@ -1,0 +1,14 @@
+#!/bin/sh
+
+printf "Enter your name: "
+IFS= read -r name
+status=$?
+if [ "$status" -ne 0 ]; then
+    printf "\n"
+fi
+
+if [ -n "$name" ]; then
+    printf "Hello, %s!\n" "$name"
+else
+    printf "Hello, tmpuser?\n"
+fi
